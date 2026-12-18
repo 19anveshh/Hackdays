@@ -1,0 +1,25 @@
+[project]
+name = "hackdays"
+version = "0.1.0"
+description = "Hybrid RAG engine with Google Gemini to Groq automatic API failover, evaluation suite, and Studio UI"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain",
+    "langchain-core",
+    "langchain-community",
+    "langchain-text-splitters",
+    "langchain-huggingface",
+    "langchain-groq",
+    "faiss-cpu",
+    "rank-bm25",
+    "sentence-transformers",
+    "python-dotenv",
+    "pydantic",
+    "pypdf",
+    "fastapi",
+    "uvicorn",
+    "langchain-google-genai>=4.5.4",
+]
+
+[tool.uv]
+dev-dependencies = []

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[c]
+*.pyo
+.env
+.venv/
+GEMINI.md

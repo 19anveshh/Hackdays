@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVOLVERAG — STUDIO</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080808'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ccff00' font-family='monospace' font-weight='700' font-size='20'%3EE%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="cursor-ready intro-locked">
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       OPENING BLACK CURTAIN + PAPER TEAR TRANSITION
+       ================================================================ -->
+  <div class="intro-curtain" id="intro-curtain">
+    <button id="skip-intro-btn" type="button" class="skip-intro-btn" aria-label="Skip intro animation">
+      SKIP INTRO [ESC]
+    </button>
+    <div class="opening-stage" id="opening-stage">
+      <canvas id="space-canvas" aria-hidden="true"></canvas>
+      <div class="intro-coord intro-coord--tl">01 / STARFIELD DROP</div>
+      <div class="intro-coord intro-coord--tr" id="api-coord"><span class="status-dot"></span>SYNCING API…</div>
+      <div class="intro-coord intro-coord--bl">STEP 01 · KINETIC MONOLITH</div>
+      <div class="intro-coord intro-coord--br" id="warp-coord">WARP 0.0X</div>
+
+      <div class="stage-rig" id="stage-rig">
+        <div class="lockup" id="lockup" aria-label="EVOLVE RAG">
+          <div class="word-evolve" aria-hidden="true">
+            <span class="drop-glyph evolve-glyph" data-tilt="-11" data-x="-34">E</span>
+            <span class="drop-glyph evolve-glyph" data-tilt="8"   data-x="18">V</span>
+            <span class="drop-glyph evolve-glyph" data-tilt="-13" data-x="-22">O</span>
+            <span class="drop-glyph evolve-glyph" data-tilt="9"   data-x="24">L</span>
+            <span class="drop-glyph evolve-glyph" data-tilt="-7"  data-x="-16">V</span>
+            <span class="drop-glyph evolve-glyph" data-tilt="12"  data-x="32">E</span>
+          </div>
+
+          <div class="beam" id="beam" aria-hidden="true"></div>
+
+          <div class="rag-morph" id="rag-morph" aria-hidden="true">
+            <div class="rag-short">
+              <span class="drop-glyph rag-glyph" data-key="r" data-tilt="-9" data-x="-26">R</span>
+              <span class="drop-glyph rag-glyph" data-key="a" data-tilt="5"  data-x="0">A</span>
+              <span class="drop-glyph rag-glyph" data-key="g" data-tilt="9"  data-x="26">G</span>
+            </div>
+
+            <div class="rag-full" id="rag-full">
+              <span class="rag-word"><span class="rag-anchor" data-anchor="r">R</span><span class="rag-tail">ETRIEVAL</span></span>
+              <span class="rag-word"><span class="rag-anchor" data-anchor="a">A</span><span class="rag-tail">UGMENTED</span></span>
+              <span class="rag-word"><span class="rag-anchor" data-anchor="g">G</span><span class="rag-tail">ENERATION</span></span>
+            </div>
+          </div>
+
+          <p class="intro-tagline" id="intro-tagline">Evaluation-Driven Retrieval Architecture</p>
+
+          <div class="intro-actions" id="intro-actions">
+            <button type="button" class="btn btn--accent" id="enter-lab-btn">Enter Lab &rarr;</button>
+            <button type="button" class="btn" id="intro-replay-btn">Replay [R]</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Jagged Torn Paper Halves (computed dynamically on init) -->
+    <div class="tear-layer" id="tear-layer" aria-hidden="true">
+      <div class="tear-half tear-half--left" id="tear-left">
+        <div class="tear-fiber"></div>
+        <div class="tear-sheet">
+          <div class="tear-snapshot-evolve"><span>E</span><span>V</span><span>O</span><span>L</span><span>V</span><span>E</span></div>
+          <div class="tear-snapshot-beam"></div>
+          <div class="tear-snapshot-rag"><span>R</span><span>A</span><span>G</span></div>
+          <p class="tear-snapshot-tag">Evaluation-Driven Retrieval Architecture</p>
+        </div>
+      </div>
+
+      <div class="tear-half tear-half--right" id="tear-right">
+        <div class="tear-fiber"></div>
+        <div class="tear-sheet">
+          <div class="tear-snapshot-evolve"><span>E</span><span>V</span><span>O</span><span>L</span><span>V</span><span>E</span></div>
+          <div class="tear-snapshot-beam"></div>
+          <div class="tear-snapshot-rag"><span>R</span><span>A</span><span>G</span></div>
+          <p class="tear-snapshot-tag">Evaluation-Driven Retrieval Architecture</p>
+        </div>
+      </div>
+
+      <svg class="tear-seam-svg" id="tear-seam-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polyline id="tear-seam-line" fill="none" stroke="#ecebe4" stroke-width="0.45" />
+        <polyline id="tear-seam-glow" fill="none" stroke="#ccff00" stroke-width="0.22" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MAIN STUDIO PAGE (Already Built — Revealed by Paper Tear)
+       ================================================================ -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">EVOLVERAG</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#hero">Studio</a></li>
+          <li><a href="#benchmarks">Benchmarks</a></li>
+          <li><a href="#playground">Playground</a></li>
+        </ul>
+        <button type="button" id="replay-intro-btn" class="btn btn--sm">Replay Intro</button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span>01 / STUDIO OVERVIEW</span>
+          <span class="hero-pill" id="hero-llm-pill">CHECKING ENGINE…</span>
+        </div>
+
+        <h1 class="display hero-title">
+          <span class="word">EVOLVE</span>
+          <span class="word word--accent">RAG</span>
+        </h1>
+
+        <p class="lead hero-subtitle">
+          An evaluation-driven retrieval lab built from first principles&mdash;benchmarking custom BM25 + FAISS RRF fusion, metadata pre-filtering, header chunking, Cross-Encoder re-ranking, and 2-layer hallucination defense from V1 to V7.
+        </p>
+
+        <div class="hero-kpis">
+          <div class="kpi-cell">
+            <div class="kpi-value kpi-value--accent">100.0%</div>
+            <div class="kpi-label">Hit Rate (V2&ndash;V6)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value">0.944</div>
+            <div class="kpi-label">Peak MRR (V5 &middot; +30.7%)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value">9/9</div>
+            <div class="kpi-label">Faithfulness &amp; Relevancy (V6)</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-value kpi-value--accent">2/2</div>
+            <div class="kpi-label">Out-of-Scope Traps Refused (V7)</div>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <button type="button" class="btn btn--accent" id="hero-to-playground">Launch Playground &darr;</button>
+          <button type="button" class="btn" id="hero-to-benchmarks">Inspect V1&ndash;V7 Benchmarks</button>
+        </div>
+      </div>
+
+      <div class="arch-panel" aria-label="V7 Architecture Matrix">
+        <div class="arch-header">
+          <span><strong>V7</strong> Production Retrieval Pipeline</span>
+          <span>4 Markdown Docs &middot; 9 Sections &middot; 9 Eval Queries</span>
+        </div>
+
+        <div class="arch-stages" id="arch-stages">
+          <button type="button" class="arch-stage active" data-version="v3" data-note="Metadata Pre-Filter (category, year): Prevents 2025 vs. 2026 HR policy collisions; lifted MRR from 0.778 to 0.889.">
+            <span class="arch-ver">01 &middot; V3</span>
+            <div>
+              <div class="arch-name">Metadata Pre-Filter</div>
+              <div class="arch-spec">category / year partition guard</div>
+            </div>
+            <span class="arch-impact">0.889 MRR</span>
+          </button>
+
+          <button type="button" class="arch-stage" data-version="v1" data-note="FAISS Dense Vector Search: all-MiniLM-L6-v2 cosine retrieval. Strong semantics (88.9% hit rate), missed exact paraphrase q9.">
+            <span class="arch-ver">02 &middot; V1</span>
+            <div>
+              <div class="arch-name">FAISS Vector Search</div>
+              <div class="arch-spec">sentence-transformers/all-MiniLM-L6-v2</div>
+            </div>
+            <span class="arch-impact">8/9 Hits</span>
+          </button>
+
+          <button type="button" class="arch-stage" data-version="v2" data-note="BM25Okapi + Zero-Score Guard: Hyphen-preserving [a-z0-9-]+ tokenization rescues ERR-504-GW &amp; q9; filtering zero-score docs stops free RRF points.">
+            <span class="arch-ver">03 &middot; V2/V3</span>
+            <div>
+              <div class="arch-name">BM25 Lexical Search</div>
+              <div class="arch-spec">BM25Okapi &middot; hyphen-safe regex</div>
+            </div>
+            <span class="arch-impact">100% Hits</span>
+          </button>
+
+          <button type="button" class="arch-stage" data-version="v4" data-note="Structure-Aware RRF Fusion: MarkdownHeaderTextSplitter (strip_headers=False) cut 14 fragmented chunks to 9 intact sections, fixing q1.">
+            <span class="arch-ver">04 &middot; V4</span>
+            <div>
+              <div class="arch-name">Structure + RRF Merge</div>
+              <div class="arch-spec">1 / (60 + rank) &middot; 9 clean chunks</div>
+            </div>
+            <span class="arch-impact">14 &rarr; 9</span>
+          </button>
+
+          <button type="button" class="arch-stage" data-version="v5" data-note="Cross-Encoder + Layer 1 Cutoff: ms-marco-MiniLM-L-6-v2 breaks RRF ties (0.944 MRR) and drops scores below -11.0 before the LLM runs.">
+            <span class="arch-ver">05 &middot; V5/V7</span>
+            <div>
+              <div class="arch-name">CrossEncoder &amp; Cutoff</div>
+              <div class="arch-spec">ms-marco-MiniLM-L-6-v2 &middot; &ge; -11.0</div>
+            </div>
+            <span class="arch-impact">0.944 MRR</span>
+          </button>
+
+          <button type="button" class="arch-stage" data-version="v6" data-note="Google Gemini -> Groq Failover + Pydantic ExamGrade Judge: Tries Gemini first and jumps to Groq automatically on error, with strict context-only grounding.">
+            <span class="arch-ver">06 &middot; V6/V7</span>
+            <div>
+              <div class="arch-name">Gemini &rarr; Groq LLM + Judge</div>
+              <div class="arch-spec">gemini-3.5-flash &rarr; openai/gpt-oss-120b</div>
+            </div>
+            <span class="arch-impact">2-API Failover</span>
+          </button>
+        </div>
+
+        <div class="arch-inspector">
+          <div class="arch-note" id="arch-note">
+            <strong>V3:</strong> Metadata Pre-Filter (category, year): Prevents 2025 vs. 2026 HR policy collisions; lifted MRR from 0.778 to 0.889.
+          </div>
+          <button type="button" class="btn btn--sm" id="arch-test-btn">Try V3 in Playground &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="benchmarks">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">02 / BENCHMARKS</span>
+          <h2 class="display">V1 &rarr; V7 Measured Gains</h2>
+        </div>
+        <p class="section-sub">
+          Every retrieval &amp; generation upgrade measured on the same 9-question golden eval set (k=2). Click any version or question to test it live.
+        </p>
+      </div>
+
+      <div class="bench-grid">
+        <div class="bench-panel">
+          <div class="panel-bar">
+            <span><strong>Progression Matrix</strong> &middot; Live /api/benchmark</span>
+            <span>Peak MRR: 0.944 (V5)</span>
+          </div>
+
+          <div class="bench-rows">
+            <div class="bench-row bench-row-head" aria-hidden="true">
+              <span>Version</span>
+              <span>Chunks</span>
+              <span>Hit Rate</span>
+              <span>MRR</span>
+              <span>Faithful</span>
+            </div>
+            <div id="bench-rows-body">
+              <div class="bench-row"><span class="bench-label">Loading benchmarks…</span></div>
+            </div>
+          </div>
+
+          <div class="bench-detail">
+            <div class="bench-note" id="bench-note">Select a version row above to inspect its engineering delta.</div>
+            <button type="button" class="btn btn--sm" id="bench-test-btn">Run Selected in Playground &darr;</button>
+          </div>
+        </div>
+
+        <div class="eval-panel">
+          <div class="panel-bar">
+            <span><strong>Golden Eval Suite</strong> (<span id="eval-count">9</span>)</span>
+            <div class="eval-filters" id="eval-filters">
+              <button type="button" class="filter-chip active" data-type="all">All</button>
+              <button type="button" class="filter-chip" data-type="exact_code">Exact Code</button>
+              <button type="button" class="filter-chip" data-type="filtered">Filtered</button>
+              <button type="button" class="filter-chip" data-type="meaning_and_table">Semantic</button>
+            </div>
+          </div>
+          <div class="eval-list" id="eval-list">
+            <div class="eval-item"><div class="eval-q">Loading eval_set.json…</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="playground" class="playground">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">03 / INTERACTIVE PLAYGROUND</span>
+          <h2 class="display">Live Pipeline &amp; V1 vs V7 Diff</h2>
+        </div>
+        <p class="section-sub">
+          Inspect retrieval latency, metadata pre-filtering, CrossEncoder scoring, and 2-layer hallucination defense against the live FastAPI engine.
+        </p>
+      </div>
+
+      <div class="play-inner">
+        <div class="play-panel">
+          <span class="pipeline-label">Quick Scenarios &amp; Guardrail Traps</span>
+          <div class="presets-row" id="presets-row">
+            <button type="button" class="preset-chip active" data-q="How do I fix error ERR-504-GW?" data-cat="all" data-year="all" data-ver="v7">ERR-504-GW</button>
+            <button type="button" class="preset-chip" data-q="How many paid sick days did employees get in 2025?" data-cat="hr" data-year="2025" data-ver="v7">2025 vs 2026 Policy</button>
+            <button type="button" class="preset-chip" data-q="Which plan gives 1-hour Slack support and how much does it cost?" data-cat="all" data-year="all" data-ver="v7">Pricing Table</button>
+            <button type="button" class="preset-chip preset-chip--trap" data-q="What is NovaTech's office Wi-Fi password?" data-cat="all" data-year="all" data-ver="v7">Trap: Wi-Fi</button>
+            <button type="button" class="preset-chip preset-chip--trap" data-q="Who won the 2024 Cricket World Cup?" data-cat="all" data-year="all" data-ver="v7">Trap: Cricket</button>
+          </div>
+
+          <div class="query-form">
+            <div class="form-group">
+              <label class="form-label" for="q-input">Question</label>
+              <input type="text" id="q-input" class="form-input" value="How do I fix error ERR-504-GW?" placeholder="Ask a question or test an out-of-scope trap…" />
+            </div>
+
+            <div class="form-grid-4">
+              <div class="form-group">
+                <label class="form-label" for="v-select">Version</label>
+                <select id="v-select" class="form-input">
+                  <option value="v1">v1 naive</option>
+                  <option value="v2">v2 hybrid</option>
+                  <option value="v3">v3 metadata</option>
+                  <option value="v4">v4 structure</option>
+                  <option value="v5">v5 rerank</option>
+                  <option value="v6">v6 eval</option>
+                  <option value="v7" selected>v7 production</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cat-select">Category</label>
+                <select id="cat-select" class="form-input">
+                  <option value="all" selected>all</option>
+                  <option value="hr">hr</option>
+                  <option value="tech">tech</option>
+                  <option value="billing">billing</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="year-select">Year</label>
+                <select id="year-select" class="form-input">
+                  <option value="all" selected>all</option>
+                  <option value="2025">2025</option>
+                  <option value="2026">2026</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="k-input">Top-k</label>
+                <input type="number" id="k-input" class="form-input" value="2" min="1" max="5" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <label class="toggle-label">
+                <input type="checkbox" id="llm-toggle" checked />
+                <span>Run Gemini &rarr; Groq LLM + Judge</span>
+              </label>
+
+              <div class="action-btns">
+                <button type="button" id="compare-btn" class="btn btn--sm">Compare V1 vs V7</button>
+                <button type="button" id="run-btn" class="btn btn--accent btn--sm">Run Pipeline &rarr;</button>
+              </div>
+            </div>
+
+            <div id="status" class="status">Ready &mdash; select a scenario or enter any query</div>
+          </div>
+
+          <div class="compare-card" id="compare-card">
+            <div class="card-top">
+              <span class="answer-label">Side-by-Side Comparison</span>
+              <span class="verdict-pill">V1 Naive vs V7 Production</span>
+            </div>
+            <div class="compare-grid" id="compare-grid"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="trace-panel">
+            <span class="pipeline-label">6-Stage Retrieval Trace (Live)</span>
+            <div class="pipeline-steps" id="pipeline-steps">
+              <div class="pipeline-step">
+                <div class="step-badge">1</div>
+                <div class="step-info">
+                  <div class="step-name">Metadata Pre-Filter</div>
+                  <div class="step-detail">category / year partition guard (V3+)</div>
+                </div>
+                <div class="step-time" id="t-filter">- ms</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-badge">2</div>
+                <div class="step-info">
+                  <div class="step-name">FAISS Vector Search</div>
+                  <div class="step-detail">dense cosine similarity (V1+)</div>
+                </div>
+                <div class="step-time" id="t-faiss">- ms</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-badge">3</div>
+                <div class="step-info">
+                  <div class="step-name">BM25 Lexical Search</div>
+                  <div class="step-detail">exact keyword &amp; error code match (V2+)</div>
+                </div>
+                <div class="step-time" id="t-bm25">- ms</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-badge">4</div>
+                <div class="step-info">
+                  <div class="step-name">RRF Fusion</div>
+                  <div class="step-detail">1 / (60 + rank) reciprocal merge (V2+)</div>
+                </div>
+                <div class="step-time" id="t-rrf">- ms</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-badge">5</div>
+                <div class="step-info">
+                  <div class="step-name">CrossEncoder Re-Rank</div>
+                  <div class="step-detail">ms-marco-MiniLM-L-6-v2 &middot; cutoff -11.0 (V5+)</div>
+                </div>
+                <div class="step-time" id="t-rerank">- ms</div>
+              </div>
+              <div class="pipeline-step">
+                <div class="step-badge">6</div>
+                <div class="step-info">
+                  <div class="step-name">LLM + Pydantic Judge</div>
+                  <div class="step-detail">grounded answer + ExamGrade (V6/V7)</div>
+                </div>
+                <div class="step-time" id="t-llm">- ms</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="answer-card" id="answer-card">
+            <div class="card-top">
+              <span class="answer-label">Generated Output &amp; Guardrail</span>
+              <span class="verdict-pill" id="verdict-pill">GROUNDED</span>
+            </div>
+            <div class="answer-text" id="answer-text"></div>
+            <div class="grade" id="grade"></div>
+          </div>
+
+          <div class="results-card" id="results-card">
+            <div class="card-top">
+              <span class="results-label">Retrieved Chunks</span>
+              <span class="chunk-source" id="chunks-count-label"></span>
+            </div>
+            <div id="chunks-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Hackdays &middot; localhost:8000</div>
+      <div class="footer-links">
+        <a href="/api/benchmark">API Benchmark</a>
+        <a href="/docs">API Docs</a>
+        <a href="https://github.com/19anveshh/Hackdays">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

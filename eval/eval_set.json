@@ -1,0 +1,74 @@
+[
+  {
+    "id": "q1",
+    "type": "exact_code",
+    "question": "How do I fix error ERR-504-GW?",
+    "expected_source": "error_codes.md",
+    "expected_keyword": "ERR-504-GW",
+    "filters": {}
+  },
+  {
+    "id": "q2",
+    "type": "exact_code",
+    "question": "What causes ERR-504-DB and which config file do I edit?",
+    "expected_source": "error_codes.md",
+    "expected_keyword": "ERR-504-DB",
+    "filters": {}
+  },
+  {
+    "id": "q3",
+    "type": "exact_code",
+    "question": "What is the laptop stipend under policy POL-409?",
+    "expected_source": "hr_policy_2026.md",
+    "expected_keyword": "POL-409",
+    "filters": {}
+  },
+  {
+    "id": "q4",
+    "type": "filtered",
+    "question": "How many paid sick days do full-time employees get?",
+    "expected_source": "hr_policy_2026.md",
+    "expected_keyword": "18 paid sick days",
+    "filters": { "category": "hr", "year": 2026 }
+  },
+  {
+    "id": "q5",
+    "type": "filtered",
+    "question": "How many paid sick days did employees get in 2025?",
+    "expected_source": "hr_policy_2025.md",
+    "expected_keyword": "12 paid sick days",
+    "filters": { "category": "hr", "year": 2025 }
+  },
+  {
+    "id": "q6",
+    "type": "filtered",
+    "question": "How many days per week can I work from home?",
+    "expected_source": "hr_policy_2026.md",
+    "expected_keyword": "3 days per week",
+    "filters": { "category": "hr", "year": 2026 }
+  },
+  {
+    "id": "q7",
+    "type": "meaning_and_table",
+    "question": "Can I take sudden paid time off if there is a family crisis?",
+    "expected_source": "hr_policy_2026.md",
+    "expected_keyword": "Emergency family leave",
+    "filters": {}
+  },
+  {
+    "id": "q8",
+    "type": "meaning_and_table",
+    "question": "Which plan gives 1-hour Slack support and how much does it cost?",
+    "expected_source": "pricing_faq.md",
+    "expected_keyword": "$299 / month",
+    "filters": {}
+  },
+  {
+    "id": "q9",
+    "type": "meaning_and_table",
+    "question": "Do charities get a cheaper subscription price?",
+    "expected_source": "pricing_faq.md",
+    "expected_keyword": "40% discount",
+    "filters": {}
+  }
+]
